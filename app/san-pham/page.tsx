@@ -1,7 +1,13 @@
+import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
-import { featuredProducts, productCategories } from "@/data/site-data";
+import { getPublicProducts } from "@/services/productService";
 
-export default function ProductsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProductsPage() {
+  const products = await getPublicProducts();
+  const categories = Array.from(new Set(products.map((item) => item.category)));
+
   return (
     <main>
       <PageHero
@@ -12,26 +18,28 @@ export default function ProductsPage() {
 
       <section className="bg-white px-6 py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-wrap gap-3">
-            {productCategories.map((category) => (
-              <span
-                key={category}
-                className="rounded-full border border-neutral-200 px-5 py-2 text-sm font-medium text-neutral-700"
-              >
-                {category}
-              </span>
-            ))}
-          </div>
+          {categories.length > 0 && (
+            <div className="flex flex-wrap gap-3">
+              {categories.map((category) => (
+                <span
+                  key={category}
+                  className="rounded-full border border-neutral-200 px-5 py-2 text-sm font-medium text-neutral-700"
+                >
+                  {category}
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {featuredProducts.map((product) => (
+            {products.map((product) => (
               <article
-                key={product.name}
-                className="rounded-[2rem] border border-neutral-200 bg-neutral-50 p-5"
+                key={product.id}
+                className="rounded-[2rem] border border-neutral-200 bg-neutral-50 p-5 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
                 <div className="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-neutral-950 text-white">
                   <div className="text-center">
-                    <div className="mx-auto mb-5 h-36 w-28 rounded-t-[4rem] rounded-b-2xl bg-white/10" />
+                    <div className="mx-auto mb-5 h-36 w-28 rounded-b-2xl rounded-t-[4rem] bg-white/10" />
                     <p className="text-xs uppercase tracking-[0.3em] text-neutral-400">
                       3D Preview
                     </p>
@@ -40,23 +48,35 @@ export default function ProductsPage() {
 
                 <div className="mt-6">
                   <p className="text-sm text-neutral-500">{product.category}</p>
+
                   <h2 className="mt-2 text-2xl font-black text-neutral-950">
                     {product.name}
                   </h2>
+
                   <p className="mt-3 text-sm text-neutral-600">
                     {product.material}
                   </p>
+
                   <p className="mt-4 leading-7 text-neutral-700">
                     {product.description}
                   </p>
 
-                  <button className="mt-6 rounded-full bg-neutral-950 px-5 py-3 text-sm font-semibold text-white">
-                    Yêu cầu tư vấn
-                  </button>
+                  <Link
+                    href={`/san-pham/${product.slug}`}
+                    className="mt-6 inline-flex rounded-full bg-neutral-950 px-5 py-3 text-sm font-semibold text-white"
+                  >
+                    Xem chi tiết
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
+
+          {products.length === 0 && (
+            <div className="rounded-[2rem] border border-neutral-200 bg-neutral-50 p-8 text-neutral-600">
+              Chưa có sản phẩm nào.
+            </div>
+          )}
         </div>
       </section>
     </main>

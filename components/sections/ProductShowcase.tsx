@@ -1,8 +1,15 @@
-import { featuredProducts, productCategories } from "@/data/site-data";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import type { Product } from "@/types/product";
 
-export function ProductShowcase() {
+type ProductShowcaseProps = {
+  products: Product[];
+};
+
+export function ProductShowcase({ products }: ProductShowcaseProps) {
+  const categories = Array.from(new Set(products.map((item) => item.category)));
+
   return (
     <section className="bg-white px-6 py-24">
       <div className="mx-auto max-w-7xl">
@@ -23,22 +30,24 @@ export function ProductShowcase() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-wrap gap-3">
-            {productCategories.map((category) => (
-              <span
-                key={category}
-                className="rounded-full border border-neutral-200 px-4 py-2 text-sm text-neutral-700"
-              >
-                {category}
-              </span>
-            ))}
-          </div>
-        </Reveal>
+        {categories.length > 0 && (
+          <Reveal delay={0.1}>
+            <div className="mt-10 flex flex-wrap gap-3">
+              {categories.map((category) => (
+                <span
+                  key={category}
+                  className="rounded-full border border-neutral-200 px-4 py-2 text-sm text-neutral-700"
+                >
+                  {category}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        )}
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {featuredProducts.map((product, index) => (
-            <Reveal key={product.name} delay={index * 0.12}>
+          {products.map((product, index) => (
+            <Reveal key={product.id} delay={index * 0.12}>
               <article className="group rounded-[2rem] border border-neutral-200 bg-neutral-50 p-5 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                 <div className="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-neutral-950 text-white">
                   <div className="text-center">
@@ -53,20 +62,36 @@ export function ProductShowcase() {
                   <p className="text-sm font-medium text-neutral-500">
                     {product.category}
                   </p>
+
                   <h3 className="mt-2 text-2xl font-black text-neutral-950">
                     {product.name}
                   </h3>
+
                   <p className="mt-3 text-sm text-neutral-600">
                     {product.material}
                   </p>
+
                   <p className="mt-4 leading-7 text-neutral-700">
                     {product.description}
                   </p>
+
+                  <Link
+                    href={`/san-pham/${product.slug}`}
+                    className="mt-6 inline-flex rounded-full bg-neutral-950 px-5 py-3 text-sm font-semibold text-white"
+                  >
+                    Xem chi tiết
+                  </Link>
                 </div>
               </article>
             </Reveal>
           ))}
         </div>
+
+        {products.length === 0 && (
+          <div className="mt-12 rounded-[2rem] border border-neutral-200 bg-neutral-50 p-8 text-neutral-600">
+            Chưa có sản phẩm nổi bật.
+          </div>
+        )}
       </div>
     </section>
   );
