@@ -15,7 +15,11 @@ const menuItems = [
   { label: "Liên hệ", href: "/lien-he" },
 ];
 
-export function Header() {
+type HeaderProps = {
+  logoText: string;
+};
+
+export function Header({ logoText }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -27,7 +31,7 @@ export function Header() {
           className="text-xl font-black tracking-tight text-neutral-950"
           onClick={() => setOpen(false)}
         >
-          FABRIX
+          {logoText}
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-neutral-700 lg:flex">

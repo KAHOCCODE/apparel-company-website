@@ -1,11 +1,17 @@
-export function Footer() {
+import type { CompanyProfile } from "@/types/company";
+
+type FooterProps = {
+  company: CompanyProfile;
+};
+
+export function Footer({ company }: FooterProps) {
   return (
     <footer className="bg-neutral-950 px-6 py-12 text-white">
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-4">
         <div>
-          <h3 className="text-2xl font-black">FABRIX</h3>
+          <h3 className="text-2xl font-black">{company.logo_text}</h3>
           <p className="mt-4 text-sm leading-6 text-neutral-400">
-            Doanh nghiệp may mặc hiện đại, kết hợp năng lực sản xuất, thiết kế và công nghệ số.
+            {company.short_description}
           </p>
         </div>
 
@@ -32,15 +38,16 @@ export function Footer() {
         <div>
           <h4 className="font-semibold">Liên hệ</h4>
           <ul className="mt-4 space-y-2 text-sm text-neutral-400">
-            <li>Zalo: 0900 000 000</li>
-            <li>Hotline: 0900 000 000</li>
-            <li>Email: contact@fabrix.vn</li>
+            <li>Zalo: {company.zalo_phone}</li>
+            <li>Hotline: {company.hotline}</li>
+            <li>Email: {company.email}</li>
+            <li>Địa chỉ: {company.address}</li>
           </ul>
         </div>
       </div>
 
       <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-6 text-sm text-neutral-500">
-        © 2026 FABRIX. All rights reserved.
+        © 2026 {company.company_name}. All rights reserved.
       </div>
     </footer>
   );

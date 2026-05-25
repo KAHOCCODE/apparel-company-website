@@ -1,6 +1,15 @@
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { StatusSelect } from "@/components/admin/StatusSelect";
+
+const contactStatusOptions = [
+  { label: "Mới", value: "new" },
+  { label: "Đã xem", value: "viewed" },
+  { label: "Đã liên hệ", value: "contacted" },
+  { label: "Đã xử lý", value: "resolved" },
+  { label: "Bỏ qua", value: "ignored" },
+];
 
 export default async function AdminContactsPage() {
   const isAdmin = await isAdminAuthenticated();
@@ -37,9 +46,11 @@ export default async function AdminContactsPage() {
                   </p>
                 </div>
 
-                <span className="h-fit rounded-full bg-neutral-100 px-4 py-2 text-sm font-semibold text-neutral-700">
-                  {item.status}
-                </span>
+                <StatusSelect
+                  currentStatus={item.status}
+                  endpoint={`/api/admin/contacts/${item.id}`}
+                  options={contactStatusOptions}
+                />
               </div>
 
               <p className="mt-5 leading-7 text-neutral-700">{item.message}</p>

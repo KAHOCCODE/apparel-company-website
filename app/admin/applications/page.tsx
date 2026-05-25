@@ -1,6 +1,15 @@
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { StatusSelect } from "@/components/admin/StatusSelect";
+
+const applicationStatusOptions = [
+  { label: "Mới", value: "new" },
+  { label: "Đã xem", value: "viewed" },
+  { label: "Hẹn phỏng vấn", value: "interview" },
+  { label: "Đã nhận", value: "accepted" },
+  { label: "Từ chối", value: "rejected" },
+];
 
 export default async function AdminApplicationsPage() {
   const isAdmin = await isAdminAuthenticated();
@@ -38,9 +47,11 @@ export default async function AdminApplicationsPage() {
                   </p>
                 </div>
 
-                <span className="h-fit rounded-full bg-neutral-100 px-4 py-2 text-sm font-semibold text-neutral-700">
-                  {item.status}
-                </span>
+                <StatusSelect
+                  currentStatus={item.status}
+                  endpoint={`/api/admin/applications/${item.id}`}
+                  options={applicationStatusOptions}
+                />
               </div>
 
               <div className="mt-5 grid gap-4 md:grid-cols-2">

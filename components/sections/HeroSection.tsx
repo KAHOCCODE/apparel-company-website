@@ -1,5 +1,6 @@
 "use client";
 
+import type { CompanyProfile } from "@/types/company";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
@@ -20,7 +21,11 @@ const ProductModelViewer = dynamic(
   }
 );
 
-export function HeroSection() {
+type HeroSectionProps = {
+  company: CompanyProfile;
+};
+
+export function HeroSection({ company }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden bg-[#f5f1ea] px-6 pb-20 pt-36">
       <motion.div
@@ -42,16 +47,15 @@ export function HeroSection() {
           transition={{ duration: 0.8 }}
         >
           <p className="mb-5 inline-flex rounded-full border border-neutral-300 bg-white/70 px-4 py-2 text-sm font-medium text-neutral-700">
-            Doanh nghiệp may mặc thế hệ mới
+            {company.hero_badge}
           </p>
 
           <h1 className="max-w-3xl text-5xl font-black leading-tight tracking-tight text-neutral-950 md:text-7xl">
-            Định hình tương lai ngành may mặc bằng công nghệ và thiết kế.
+            {company.hero_title}
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-700">
-            FABRIX giới thiệu năng lực sản xuất, sản phẩm mẫu, quy trình công nghệ,
-            tuyển dụng và kênh liên hệ dành cho đối tác, khách hàng và ứng viên.
+            {company.hero_description}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">

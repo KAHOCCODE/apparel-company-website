@@ -4,18 +4,20 @@ import { TechnologySection } from "@/components/sections/TechnologySection";
 import { CareerSection } from "@/components/sections/CareerSection";
 import { getFeaturedProducts } from "@/services/productService";
 import { getFeaturedJobPosts } from "@/services/careerService";
+import { getCompanyProfile } from "@/services/companyService";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [featuredProducts, featuredJobs] = await Promise.all([
+  const [company, featuredProducts, featuredJobs] = await Promise.all([
+    getCompanyProfile(),
     getFeaturedProducts(),
     getFeaturedJobPosts(),
   ]);
 
   return (
     <main>
-      <HeroSection />
+      <HeroSection company={company} />
       <ProductShowcase products={featuredProducts} />
       <TechnologySection />
       <CareerSection jobs={featuredJobs} />

@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { AdminLogoutButton } from "@/components/admin/AdminLogoutButton";
+import { getAdminDashboardStats } from "@/services/adminDashboardService";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const isAdmin = await isAdminAuthenticated();
@@ -9,77 +13,120 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
+  const stats = await getAdminDashboardStats();
+
+  const statCards = [
+    {
+      label: "Tổng liên hệ",
+      value: stats.contactsTotal,
+      sub: `${stats.contactsNew} liên hệ mới`,
+    },
+    {
+      label: "Hồ sơ ứng tuyển",
+      value: stats.applicationsTotal,
+      sub: `${stats.applicationsNew} hồ sơ mới`,
+    },
+    {
+      label: "Sản phẩm",
+      value: stats.productsTotal,
+      sub: `${stats.productsActive} đang hiển thị`,
+    },
+    {
+      label: "Bài viết",
+      value: stats.newsTotal,
+      sub: `${stats.newsPublished} đang hiển thị`,
+    },
+    {
+      label: "Tin tuyển dụng",
+      value: stats.careersTotal,
+      sub: `${stats.careersActive} đang hiển thị`,
+    },
+  ];
+
+  const menuCards = [
+    {
+      title: "Thông tin công ty",
+      href: "/admin/company",
+      description: "Cập nhật tên công ty, nội dung trang chủ và thông tin liên hệ.",
+    },
+    {
+      title: "Liên hệ khách hàng",
+      href: "/admin/contacts",
+      description: "Xem và cập nhật trạng thái khách hàng, đối tác gửi form liên hệ.",
+    },
+    {
+      title: "Hồ sơ ứng tuyển",
+      href: "/admin/applications",
+      description: "Xem ứng viên, CV và cập nhật trạng thái tuyển dụng.",
+    },
+    {
+      title: "Quản lý sản phẩm",
+      href: "/admin/products",
+      description: "Thêm, sửa, xóa và ẩn hiện sản phẩm giới thiệu trên website.",
+    },
+    {
+      title: "Quản lý tin tức",
+      href: "/admin/news",
+      description: "Thêm, sửa, xóa và ẩn hiện bài viết trên website.",
+    },
+    {
+      title: "Quản lý tuyển dụng",
+      href: "/admin/careers",
+      description: "Thêm, sửa, xóa và ẩn hiện các vị trí tuyển dụng.",
+    },
+  ];
+
   return (
     <main className="min-h-screen bg-[#f5f1ea] px-6 pb-20 pt-36">
       <div className="mx-auto max-w-7xl">
-        <h1 className="text-5xl font-black text-neutral-950">
-          Admin Dashboard
-        </h1>
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+          <div>
+            <h1 className="text-5xl font-black text-neutral-950">
+              Admin Dashboard
+            </h1>
 
-        <p className="mt-4 text-neutral-700">
-          Quản lý thông tin liên hệ, hồ sơ ứng tuyển và nội dung website.
-        </p>
+            <p className="mt-4 text-neutral-700">
+              Quản lý nội dung website, liên hệ khách hàng và hồ sơ ứng tuyển.
+            </p>
+          </div>
+
+          <AdminLogoutButton />
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-5">
+          {statCards.map((card) => (
+            <div key={card.label} className="rounded-[2rem] bg-white p-6 shadow-sm">
+              <p className="text-sm font-semibold text-neutral-500">
+                {card.label}
+              </p>
+
+              <div className="mt-4 text-4xl font-black text-neutral-950">
+                {card.value}
+              </div>
+
+              <p className="mt-2 text-sm text-neutral-600">
+                {card.sub}
+              </p>
+            </div>
+          ))}
+        </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <Link
-            href="/admin/contacts"
-            className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-          >
-            <h2 className="text-2xl font-black text-neutral-950">
-              Liên hệ khách hàng
-            </h2>
-            <p className="mt-3 text-neutral-600">
-              Xem danh sách khách hàng, đối tác gửi form liên hệ.
-            </p>
-          </Link>
+          {menuCards.map((card) => (
+            <Link
+              key={card.href}
+              href={card.href}
+              className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+            >
+              <h2 className="text-2xl font-black text-neutral-950">
+                {card.title}
+              </h2>
 
-          <Link
-            href="/admin/applications"
-            className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-          >
-            <h2 className="text-2xl font-black text-neutral-950">
-              Hồ sơ ứng tuyển
-            </h2>
-            <p className="mt-3 text-neutral-600">
-              Xem danh sách ứng viên và thông tin CV đã gửi.
-            </p>
-          </Link>
-
-          <Link
-            href="/admin/products"
-            className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-          >
-            <h2 className="text-2xl font-black text-neutral-950">
-              Quản lý sản phẩm
-            </h2>
-            <p className="mt-3 text-neutral-600">
-              Thêm, xem và xóa sản phẩm giới thiệu trên website.
-            </p>
-          </Link>
-
-          <Link
-            href="/admin/news"
-            className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-          >
-            <h2 className="text-2xl font-black text-neutral-950">
-              Quản lý tin tức
-            </h2>
-            <p className="mt-3 text-neutral-600">
-              Thêm, sửa, xóa và ẩn hiện bài viết trên website.
-            </p>
-          </Link>
-
-          <Link
-            href="/admin/careers"
-            className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-          >
-            <h2 className="text-2xl font-black text-neutral-950">
-              Quản lý tuyển dụng
-            </h2>
-            <p className="mt-3 text-neutral-600">
-              Thêm, sửa, xóa và ẩn hiện các vị trí tuyển dụng.
-            </p>
-          </Link>
+              <p className="mt-3 leading-7 text-neutral-600">
+                {card.description}
+              </p>
+            </Link>
+          ))}
         </div>
       </div>
     </main>
