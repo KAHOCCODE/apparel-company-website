@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/ui/PageHero";
+import { ContactForm } from "@/components/forms/ContactForm";
 
 export default function ContactPage() {
   return (
@@ -26,44 +27,8 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <form className="rounded-[2rem] border border-neutral-200 bg-neutral-50 p-8">
-            <div className="grid gap-5 md:grid-cols-2">
-              <div>
-                <label className="text-sm font-semibold text-neutral-700">
-                  Họ tên
-                </label>
-                <input className="mt-2 w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 outline-none" />
-              </div>
-
-              <div>
-                <label className="text-sm font-semibold text-neutral-700">
-                  Số điện thoại
-                </label>
-                <input className="mt-2 w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 outline-none" />
-              </div>
-
-              <div className="md:col-span-2">
-                <label className="text-sm font-semibold text-neutral-700">
-                  Email
-                </label>
-                <input className="mt-2 w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 outline-none" />
-              </div>
-
-              <div className="md:col-span-2">
-                <label className="text-sm font-semibold text-neutral-700">
-                  Nội dung cần trao đổi
-                </label>
-                <textarea
-                  rows={6}
-                  className="mt-2 w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 outline-none"
-                />
-              </div>
-            </div>
-
-            <button className="mt-6 rounded-full bg-neutral-950 px-7 py-3 text-sm font-semibold text-white">
-              Gửi liên hệ
-            </button>
-          </form>
+          <ContactForm />
+          
         </div>
       </section>
     </main>
