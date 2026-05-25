@@ -1,3 +1,4 @@
+import { AdminNav } from "@/components/admin/AdminNav";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -26,6 +27,7 @@ export default async function AdminContactsPage() {
   return (
     <main className="min-h-screen bg-[#f5f1ea] px-6 pb-20 pt-36">
       <div className="mx-auto max-w-7xl">
+        <AdminNav />
         <h1 className="text-5xl font-black text-neutral-950">
           Liên hệ khách hàng
         </h1>

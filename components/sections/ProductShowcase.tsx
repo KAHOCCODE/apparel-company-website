@@ -49,13 +49,21 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
           {products.map((product, index) => (
             <Reveal key={product.id} delay={index * 0.12}>
               <article className="group rounded-[2rem] border border-neutral-200 bg-neutral-50 p-5 transition duration-300 hover:-translate-y-2 hover:shadow-xl">
-                <div className="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-neutral-950 text-white">
-                  <div className="text-center">
-                    <div className="mx-auto mb-5 h-32 w-24 rounded-b-2xl rounded-t-[3rem] bg-white/10 transition duration-300 group-hover:scale-110" />
-                    <p className="text-xs uppercase tracking-[0.3em] text-neutral-400">
-                      3D Preview
-                    </p>
-                  </div>
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[1.5rem] bg-neutral-950 text-white">
+                  {product.image_url ? (
+                    <img
+                      src={product.image_url}
+                      alt={product.name}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="text-center">
+                      <div className="mx-auto mb-5 h-32 w-24 rounded-b-2xl rounded-t-[3rem] bg-white/10 transition duration-300 group-hover:scale-110" />
+                      <p className="text-xs uppercase tracking-[0.3em] text-neutral-400">
+                        3D Preview
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-6">

@@ -8,6 +8,8 @@ export type CreateProductInput = {
   description: string;
   colors: string[];
   applications: string[];
+  imageUrl?: string | null;
+  imagePath?: string | null;
   isFeatured: boolean;
   isActive: boolean;
 };
@@ -50,6 +52,8 @@ export async function createAdminProduct(data: CreateProductInput) {
     description: data.description,
     colors: data.colors,
     applications: data.applications,
+    image_url: data.imageUrl || null,
+    image_path: data.imagePath || null,
     is_featured: data.isFeatured,
     is_active: data.isActive,
   });
@@ -70,6 +74,8 @@ export async function updateAdminProduct(id: string, data: UpdateProductInput) {
       description: data.description,
       colors: data.colors,
       applications: data.applications,
+      image_url: data.imageUrl || null,
+      image_path: data.imagePath || null,
       is_featured: data.isFeatured,
       is_active: data.isActive,
     })

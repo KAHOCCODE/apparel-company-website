@@ -1,3 +1,4 @@
+import { AdminNav } from "@/components/admin/AdminNav";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
@@ -79,6 +80,7 @@ export default async function AdminPage() {
   return (
     <main className="min-h-screen bg-[#f5f1ea] px-6 pb-20 pt-36">
       <div className="mx-auto max-w-7xl">
+        <AdminNav />
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
           <div>
             <h1 className="text-5xl font-black text-neutral-950">
@@ -90,7 +92,6 @@ export default async function AdminPage() {
             </p>
           </div>
 
-          <AdminLogoutButton />
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-5">

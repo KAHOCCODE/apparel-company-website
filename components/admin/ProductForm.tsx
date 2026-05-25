@@ -25,6 +25,27 @@ function splitTextList(value: string) {
     .filter(Boolean);
 }
 
+async function uploadProductImage(file: File) {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await fetch("/api/admin/uploads/product-image", {
+    method: "POST",
+    body: formData,
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Upload ảnh thất bại");
+  }
+
+  return result as {
+    imageUrl: string;
+    imagePath: string;
+  };
+}
+
 export function ProductForm({ initialData }: ProductFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -35,25 +56,39 @@ export function ProductForm({ initialData }: ProductFormProps) {
     event.preventDefault();
     setLoading(true);
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
     const name = String(formData.get("name") || "");
     const slugInput = String(formData.get("slug") || "");
     const slug = slugInput || createSlug(name);
 
-    const payload = {
-      name,
-      slug,
-      category: String(formData.get("category") || ""),
-      material: String(formData.get("material") || ""),
-      description: String(formData.get("description") || ""),
-      colors: splitTextList(String(formData.get("colors") || "")),
-      applications: splitTextList(String(formData.get("applications") || "")),
-      isFeatured: formData.get("isFeatured") === "on",
-      isActive: formData.get("isActive") === "on",
-    };
+    let imageUrl = initialData?.image_url || null;
+    let imagePath = initialData?.image_path || null;
+
+    const imageFile = formData.get("image");
 
     try {
+      if (imageFile instanceof File && imageFile.size > 0) {
+        const uploadedImage = await uploadProductImage(imageFile);
+        imageUrl = uploadedImage.imageUrl;
+        imagePath = uploadedImage.imagePath;
+      }
+
+      const payload = {
+        name,
+        slug,
+        category: String(formData.get("category") || ""),
+        material: String(formData.get("material") || ""),
+        description: String(formData.get("description") || ""),
+        colors: splitTextList(String(formData.get("colors") || "")),
+        applications: splitTextList(String(formData.get("applications") || "")),
+        imageUrl,
+        imagePath,
+        isFeatured: formData.get("isFeatured") === "on",
+        isActive: formData.get("isActive") === "on",
+      };
+
       const response = await fetch(
         isEditMode
           ? `/api/admin/products/${initialData?.id}`
@@ -78,7 +113,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
       router.refresh();
     } catch (error) {
       console.error(error);
-      alert("Lưu sản phẩm thất bại");
+      alert(error instanceof Error ? error.message : "Lưu sản phẩm thất bại");
     } finally {
       setLoading(false);
     }
@@ -138,6 +173,33 @@ export function ProductForm({ initialData }: ProductFormProps) {
             placeholder="Ví dụ: Cotton, poly, spandex"
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="text-sm font-semibold text-neutral-700">
+            Ảnh sản phẩm
+          </label>
+
+          {initialData?.image_url && (
+            <div className="mt-3 overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50">
+              <img
+                src={initialData.image_url}
+                alt={initialData.name}
+                className="h-64 w-full object-cover"
+              />
+            </div>
+          )}
+
+          <input
+            name="image"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="mt-3 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+          />
+
+          <p className="mt-2 text-xs text-neutral-500">
+            Hỗ trợ JPG, PNG, WEBP. Dung lượng tối đa 3MB. Nếu không chọn ảnh mới, hệ thống giữ ảnh cũ.
+          </p>
         </div>
 
         <div className="md:col-span-2">

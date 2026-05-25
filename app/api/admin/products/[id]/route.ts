@@ -50,6 +50,8 @@ export async function PATCH(request: Request, { params }: RouteProps) {
     description: body.description,
     colors: body.colors,
     applications: body.applications,
+    imageUrl: body.imageUrl,
+    imagePath: body.imagePath,
     isFeatured: body.isFeatured,
     isActive: body.isActive,
   });

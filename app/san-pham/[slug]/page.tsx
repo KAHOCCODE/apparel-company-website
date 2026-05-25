@@ -124,7 +124,17 @@ export default async function ProductDetailPage({
               </p>
             </div>
 
-            <ProductDetailModel />
+            {product.image_url ? (
+              <div className="overflow-hidden rounded-[2rem] bg-neutral-950 p-4 shadow-2xl">
+                <img
+                  src={product.image_url}
+                  alt={product.name}
+                  className="h-full min-h-[520px] w-full rounded-[1.5rem] object-cover"
+                />
+              </div>
+            ) : (
+              <ProductDetailModel />
+            )}
           </div>
         </div>
       </section>

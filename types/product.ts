@@ -7,6 +7,8 @@ export type Product = {
   description: string;
   colors: string[];
   applications: string[];
+  image_url: string | null;
+  image_path: string | null;
   is_featured: boolean;
   is_active: boolean;
   created_at: string;

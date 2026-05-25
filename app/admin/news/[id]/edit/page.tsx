@@ -1,3 +1,4 @@
+import { AdminNav } from "@/components/admin/AdminNav";
 import { redirect, notFound } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { NewsForm } from "@/components/admin/NewsForm";
@@ -26,6 +27,7 @@ export default async function EditNewsPage({ params }: EditNewsPageProps) {
   return (
     <main className="min-h-screen bg-[#f5f1ea] px-6 pb-20 pt-36">
       <div className="mx-auto max-w-4xl">
+        <AdminNav />
         <h1 className="text-5xl font-black text-neutral-950">
           Sửa bài viết
         </h1>

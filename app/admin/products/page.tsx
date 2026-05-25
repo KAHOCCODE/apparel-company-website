@@ -1,3 +1,4 @@
+import { AdminNav } from "@/components/admin/AdminNav";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
@@ -16,6 +17,7 @@ export default async function AdminProductsPage() {
   return (
     <main className="min-h-screen bg-[#f5f1ea] px-6 pb-20 pt-36">
       <div className="mx-auto max-w-7xl">
+        <AdminNav />
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
           <div>
             <h1 className="text-5xl font-black text-neutral-950">
@@ -41,10 +43,19 @@ export default async function AdminProductsPage() {
               className="rounded-[2rem] bg-white p-6 shadow-sm"
             >
               <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
-                <div>
-                  <h2 className="text-2xl font-black text-neutral-950">
-                    {product.name}
-                  </h2>
+                <div className="flex gap-5">
+                  {product.image_url && (
+                    <img
+                      src={product.image_url}
+                      alt={product.name}
+                      className="h-24 w-24 rounded-2xl object-cover"
+                    />
+                  )}
+
+                  <div>
+                    <h2 className="text-2xl font-black text-neutral-950">
+                      {product.name}
+                    </h2>
 
                   <p className="mt-2 text-sm text-neutral-600">
                     /san-pham/{product.slug}
@@ -84,6 +95,7 @@ export default async function AdminProductsPage() {
                   <DeleteProductButton id={product.id} />
                 </div>
               </div>
+            </div>
             </article>
           ))}
 
