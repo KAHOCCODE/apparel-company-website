@@ -73,7 +73,16 @@ export default async function AdminProductsPage() {
                   </div>
                 </div>
 
-                <DeleteProductButton id={product.id} />
+                <div className="flex gap-3">
+                  <Link
+                    href={`/admin/products/${product.id}/edit`}
+                    className="rounded-full bg-neutral-950 px-4 py-2 text-sm font-semibold text-white"
+                  >
+                    Sửa
+                  </Link>
+
+                  <DeleteProductButton id={product.id} />
+                </div>
               </div>
             </article>
           ))}

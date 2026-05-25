@@ -2,6 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import type { Product } from "@/types/product";
+
+type ProductFormProps = {
+  initialData?: Product;
+};
 
 function createSlug(text: string) {
   return text
@@ -20,9 +25,11 @@ function splitTextList(value: string) {
     .filter(Boolean);
 }
 
-export function ProductForm() {
+export function ProductForm({ initialData }: ProductFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+
+  const isEditMode = Boolean(initialData);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,26 +54,31 @@ export function ProductForm() {
     };
 
     try {
-      const response = await fetch("/api/admin/products", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const response = await fetch(
+        isEditMode
+          ? `/api/admin/products/${initialData?.id}`
+          : "/api/admin/products",
+        {
+          method: isEditMode ? "PATCH" : "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        }
+      );
 
       if (!response.ok) {
         const result = await response.json();
-        alert(result.message || "Thêm sản phẩm thất bại");
+        alert(result.message || "Lưu sản phẩm thất bại");
         return;
       }
 
-      alert("Đã thêm sản phẩm");
+      alert(isEditMode ? "Đã cập nhật sản phẩm" : "Đã thêm sản phẩm");
       router.push("/admin/products");
       router.refresh();
     } catch (error) {
       console.error(error);
-      alert("Thêm sản phẩm thất bại");
+      alert("Lưu sản phẩm thất bại");
     } finally {
       setLoading(false);
     }
@@ -85,6 +97,7 @@ export function ProductForm() {
           <input
             name="name"
             required
+            defaultValue={initialData?.name || ""}
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
         </div>
@@ -96,6 +109,7 @@ export function ProductForm() {
           <input
             name="slug"
             placeholder="Tự tạo nếu để trống"
+            defaultValue={initialData?.slug || ""}
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
         </div>
@@ -107,6 +121,7 @@ export function ProductForm() {
           <input
             name="category"
             required
+            defaultValue={initialData?.category || ""}
             placeholder="Ví dụ: Đồng phục công ty"
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
@@ -119,6 +134,7 @@ export function ProductForm() {
           <input
             name="material"
             required
+            defaultValue={initialData?.material || ""}
             placeholder="Ví dụ: Cotton, poly, spandex"
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
@@ -132,6 +148,7 @@ export function ProductForm() {
             name="description"
             required
             rows={5}
+            defaultValue={initialData?.description || ""}
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
         </div>
@@ -142,6 +159,7 @@ export function ProductForm() {
           </label>
           <input
             name="colors"
+            defaultValue={initialData?.colors?.join(", ") || ""}
             placeholder="Trắng, Đen, Xanh navy"
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
@@ -156,6 +174,7 @@ export function ProductForm() {
           </label>
           <input
             name="applications"
+            defaultValue={initialData?.applications?.join(", ") || ""}
             placeholder="Đồng phục công ty, Sự kiện"
             className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
           />
@@ -165,12 +184,20 @@ export function ProductForm() {
         </div>
 
         <label className="flex items-center gap-3 text-sm font-semibold text-neutral-700">
-          <input type="checkbox" name="isFeatured" defaultChecked />
+          <input
+            type="checkbox"
+            name="isFeatured"
+            defaultChecked={initialData?.is_featured ?? true}
+          />
           Sản phẩm nổi bật
         </label>
 
         <label className="flex items-center gap-3 text-sm font-semibold text-neutral-700">
-          <input type="checkbox" name="isActive" defaultChecked />
+          <input
+            type="checkbox"
+            name="isActive"
+            defaultChecked={initialData?.is_active ?? true}
+          />
           Hiển thị sản phẩm
         </label>
       </div>
@@ -180,7 +207,11 @@ export function ProductForm() {
         disabled={loading}
         className="mt-6 rounded-full bg-neutral-950 px-7 py-3 text-sm font-semibold text-white disabled:opacity-60"
       >
-        {loading ? "Đang lưu..." : "Thêm sản phẩm"}
+        {loading
+          ? "Đang lưu..."
+          : isEditMode
+            ? "Cập nhật sản phẩm"
+            : "Thêm sản phẩm"}
       </button>
     </form>
   );
