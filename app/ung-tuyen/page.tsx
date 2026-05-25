@@ -1,17 +1,27 @@
 import { PageHero } from "@/components/ui/PageHero";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 
-export default function ApplyPage() {
+type ApplyPageProps = {
+  searchParams: Promise<{
+    position?: string;
+  }>;
+};
+
+export default async function ApplyPage({ searchParams }: ApplyPageProps) {
+  const query = await searchParams;
+  const defaultPosition =
+    typeof query.position === "string" ? query.position : "";
+
   return (
     <main>
       <PageHero
         eyebrow="Ứng tuyển"
         title="Gửi hồ sơ ứng tuyển trực tiếp qua website."
-        description="Form này hiện là giao diện mẫu. Sau khi kết nối Supabase, dữ liệu ứng viên và CV sẽ được lưu vào hệ thống quản trị."
+        description="Ứng viên có thể gửi thông tin cá nhân, vị trí ứng tuyển và CV. Hồ sơ sẽ được lưu vào hệ thống quản trị."
       />
 
       <section className="bg-white px-6 py-24">
-        <ApplicationForm />
+        <ApplicationForm defaultPosition={defaultPosition} />
       </section>
     </main>
   );

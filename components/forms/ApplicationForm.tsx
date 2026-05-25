@@ -36,7 +36,11 @@ const applicationSchema = z.object({
 
 type ApplicationFormValues = z.infer<typeof applicationSchema>;
 
-export function ApplicationForm() {
+type ApplicationFormProps = {
+  defaultPosition?: string;
+};
+
+export function ApplicationForm({ defaultPosition = "" }: ApplicationFormProps) {
   const {
     register,
     handleSubmit,
@@ -44,6 +48,9 @@ export function ApplicationForm() {
     formState: { errors, isSubmitting },
   } = useForm<ApplicationFormValues>({
     resolver: zodResolver(applicationSchema),
+    defaultValues: {
+      position: defaultPosition,
+    },
   });
 
   async function onSubmit(data: ApplicationFormValues) {
