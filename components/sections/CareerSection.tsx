@@ -1,8 +1,13 @@
+import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { jobs } from "@/data/site-data";
 import { Button } from "@/components/ui/Button";
+import type { JobPost } from "@/types/career";
 
-export function CareerSection() {
+type CareerSectionProps = {
+  jobs: JobPost[];
+};
+
+export function CareerSection({ jobs }: CareerSectionProps) {
   return (
     <section className="bg-[#f5f1ea] px-6 py-24">
       <div className="mx-auto max-w-7xl">
@@ -27,14 +32,19 @@ export function CareerSection() {
 
           <div className="space-y-4">
             {jobs.map((job) => (
-              <div
-                key={job.title}
-                className="rounded-[1.5rem] border border-neutral-200 bg-white p-6 shadow-sm"
+              <Link
+                href={`/tuyen-dung/${job.slug}`}
+                key={job.id}
+                className="block rounded-[1.5rem] border border-neutral-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                   <div>
-                    <h3 className="text-xl font-black text-neutral-950">{job.title}</h3>
-                    <p className="mt-2 text-sm text-neutral-600">{job.type}</p>
+                    <h3 className="text-xl font-black text-neutral-950">
+                      {job.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-neutral-600">
+                      {job.employment_type}
+                    </p>
                   </div>
 
                   <div className="flex items-center gap-2 text-sm text-neutral-600">
@@ -42,8 +52,14 @@ export function CareerSection() {
                     {job.location}
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
+
+            {jobs.length === 0 && (
+              <div className="rounded-[1.5rem] border border-neutral-200 bg-white p-6 text-neutral-600">
+                Chưa có vị trí tuyển dụng nổi bật.
+              </div>
+            )}
           </div>
         </div>
       </div>

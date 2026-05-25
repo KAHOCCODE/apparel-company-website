@@ -56,6 +56,30 @@ export default async function AdminPage() {
               Thêm, xem và xóa sản phẩm giới thiệu trên website.
             </p>
           </Link>
+
+          <Link
+            href="/admin/news"
+            className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+          >
+            <h2 className="text-2xl font-black text-neutral-950">
+              Quản lý tin tức
+            </h2>
+            <p className="mt-3 text-neutral-600">
+              Thêm, sửa, xóa và ẩn hiện bài viết trên website.
+            </p>
+          </Link>
+
+          <Link
+            href="/admin/careers"
+            className="rounded-[2rem] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+          >
+            <h2 className="text-2xl font-black text-neutral-950">
+              Quản lý tuyển dụng
+            </h2>
+            <p className="mt-3 text-neutral-600">
+              Thêm, sửa, xóa và ẩn hiện các vị trí tuyển dụng.
+            </p>
+          </Link>
         </div>
       </div>
     </main>
