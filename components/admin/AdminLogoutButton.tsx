@@ -18,7 +18,7 @@ export function AdminLogoutButton() {
     <button
       type="button"
       onClick={handleLogout}
-      className="rounded-full bg-neutral-950 px-5 py-3 text-sm font-semibold text-white"
+      className="w-full rounded-2xl bg-white px-4 py-3 text-xs font-bold text-neutral-950 transition hover:bg-neutral-200 lg:text-sm"
     >
       Đăng xuất
     </button>

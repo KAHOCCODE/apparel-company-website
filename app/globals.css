@@ -96,3 +96,207 @@ a {
 .animate-pulse-soft {
   animation: pulse-soft 5s ease-in-out infinite;
 }
+
+.page-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.safe-padding {
+  padding-left: clamp(1rem, 4vw, 2rem);
+  padding-right: clamp(1rem, 4vw, 2rem);
+}
+
+.responsive-title {
+  font-size: clamp(2.2rem, 7vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.responsive-section-title {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.responsive-card-radius {
+  border-radius: clamp(1.25rem, 3vw, 2rem);
+}
+
+.admin-page {
+  min-height: 100vh;
+  background: #f5f1ea;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.admin-layout {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 1024px) {
+  .admin-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+}
+
+.admin-content {
+  min-width: 0;
+  width: 100%;
+}
+
+.admin-hero {
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+  background: #0a0a0a;
+  color: white;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+}
+
+.admin-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .admin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .admin-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.admin-form-card {
+  border-radius: clamp(1.5rem, 3vw, 2rem);
+  background: white;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.admin-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.login-page {
+  height: 100svh;
+  overflow: hidden;
+}
+
+.login-grid {
+  height: calc(100svh - 76px);
+}
+
+.login-card-title {
+  font-size: clamp(1.75rem, 5vw, 3.1rem);
+  letter-spacing: clamp(0.14em, 1vw, 0.32em);
+}
+
+@media (max-width: 480px) {
+  .login-header {
+    padding: 0.9rem 1rem;
+  }
+
+  .login-grid {
+    height: calc(100svh - 64px);
+    padding-inline: 1rem;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: calc(100vw - 2rem);
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+  }
+
+  .login-card-title {
+    font-size: 1.55rem;
+    letter-spacing: 0.18em;
+  }
+
+  .login-brand-text {
+    font-size: 0.8rem;
+    letter-spacing: 0.26em;
+  }
+
+  .login-desc {
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-height: 760px) {
+  .login-left {
+    display: none !important;
+  }
+
+  .login-grid {
+    grid-template-columns: minmax(0, 430px) !important;
+    justify-content: center;
+    height: calc(100svh - 58px);
+    padding-top: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .login-header {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .login-card {
+    padding: 1.25rem;
+  }
+
+  .login-logo {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+  }
+
+  .login-card-eyebrow {
+    margin-top: 1rem;
+  }
+
+  .login-card-title {
+    font-size: 1.9rem;
+  }
+
+  .login-desc {
+    display: none;
+  }
+
+  .login-mini-grid {
+    margin-top: 1rem;
+  }
+
+  .login-form {
+    margin-top: 1rem;
+  }
+
+  .login-footer-note {
+    display: none;
+  }
+
+  .login-back {
+    margin-top: 0.8rem;
+  }
+}
+
+@media (max-height: 620px) {
+  .login-mini-grid {
+    display: none;
+  }
+
+  .login-card-title {
+    font-size: 1.7rem;
+  }
+
+  .login-card {
+    padding: 1rem;
+  }
+}

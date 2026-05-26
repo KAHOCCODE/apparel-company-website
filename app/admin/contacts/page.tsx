@@ -1,8 +1,10 @@
-import { AdminNav } from "@/components/admin/AdminNav";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { StatusSelect } from "@/components/admin/StatusSelect";
+import { AdminShell } from "@/components/admin/AdminShell";
+
+export const dynamic = "force-dynamic";
 
 const contactStatusOptions = [
   { label: "Mới", value: "new" },
@@ -25,51 +27,57 @@ export default async function AdminContactsPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <main className="min-h-screen bg-[#f5f1ea] px-6 pb-20 pt-36">
-      <div className="mx-auto max-w-7xl">
-        <AdminNav />
-        <h1 className="text-5xl font-black text-neutral-950">
-          Liên hệ khách hàng
-        </h1>
+    <AdminShell
+      eyebrow="Liên hệ"
+      title="Liên hệ khách hàng"
+      description="Xem thông tin khách hàng, đối tác gửi form liên hệ và cập nhật trạng thái xử lý."
+    >
+      <div className="space-y-4">
+        {contacts?.map((item) => (
+          <article
+            key={item.id}
+            className="rounded-[1.5rem] border border-neutral-200 bg-white p-5 shadow-sm sm:rounded-[2rem] sm:p-6"
+          >
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
+              <div className="min-w-0">
+                <h2 className="text-2xl font-black text-neutral-950">
+                  {item.full_name}
+                </h2>
 
-        <div className="mt-10 space-y-5">
-          {contacts?.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-[2rem] bg-white p-6 shadow-sm"
-            >
-              <div className="flex flex-col justify-between gap-4 md:flex-row">
-                <div>
-                  <h2 className="text-2xl font-black text-neutral-950">
-                    {item.full_name}
-                  </h2>
-                  <p className="mt-2 text-sm text-neutral-600">
-                    {item.phone} · {item.email}
-                  </p>
+                <div className="mt-2 flex flex-col gap-1 text-sm text-neutral-600 sm:flex-row sm:flex-wrap sm:gap-2">
+                  <span>{item.phone}</span>
+                  <span className="hidden sm:inline">·</span>
+                  <span className="break-all">{item.email}</span>
                 </div>
+              </div>
 
+              <div className="w-full shrink-0 lg:w-auto">
                 <StatusSelect
                   currentStatus={item.status}
                   endpoint={`/api/admin/contacts/${item.id}`}
                   options={contactStatusOptions}
                 />
               </div>
-
-              <p className="mt-5 leading-7 text-neutral-700">{item.message}</p>
-
-              <p className="mt-5 text-sm text-neutral-500">
-                Gửi lúc: {new Date(item.created_at).toLocaleString("vi-VN")}
-              </p>
-            </article>
-          ))}
-
-          {contacts?.length === 0 && (
-            <div className="rounded-[2rem] bg-white p-8 text-neutral-600">
-              Chưa có liên hệ nào.
             </div>
-          )}
-        </div>
+
+            <div className="mt-5 rounded-[1.5rem] bg-neutral-50 p-4">
+              <p className="whitespace-pre-line text-sm leading-7 text-neutral-700 sm:text-base">
+                {item.message}
+              </p>
+            </div>
+
+            <p className="mt-5 text-sm text-neutral-500">
+              Gửi lúc: {new Date(item.created_at).toLocaleString("vi-VN")}
+            </p>
+          </article>
+        ))}
+
+        {contacts?.length === 0 && (
+          <div className="rounded-[2rem] bg-white p-8 text-neutral-600">
+            Chưa có liên hệ nào.
+          </div>
+        )}
       </div>
-    </main>
+    </AdminShell>
   );
 }

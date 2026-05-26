@@ -62,7 +62,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[2rem] bg-white p-8 shadow-sm"
+      className="admin-form-card"
     >
       <div className="grid gap-5 md:grid-cols-2">
         <div>
@@ -73,7 +73,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="companyName"
             required
             defaultValue={initialData.company_name}
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -85,7 +85,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="logoText"
             required
             defaultValue={initialData.logo_text}
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -97,7 +97,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="heroBadge"
             required
             defaultValue={initialData.hero_badge}
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -148,7 +148,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="hotline"
             required
             defaultValue={initialData.hotline}
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -160,7 +160,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="zaloPhone"
             required
             defaultValue={initialData.zalo_phone}
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -173,7 +173,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             required
             type="email"
             defaultValue={initialData.email}
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -185,7 +185,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="address"
             required
             defaultValue={initialData.address}
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -197,7 +197,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="facebookUrl"
             defaultValue={initialData.facebook_url || ""}
             placeholder="https://facebook.com/..."
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -209,7 +209,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="messengerUrl"
             defaultValue={initialData.messenger_url || ""}
             placeholder="https://m.me/..."
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
 
@@ -221,7 +221,7 @@ export function CompanyForm({ initialData }: CompanyFormProps) {
             name="googleMapUrl"
             defaultValue={initialData.google_map_url || ""}
             placeholder="Link Google Map"
-            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 outline-none focus:border-neutral-950"
+            className="mt-2 w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-neutral-950 sm:text-base"
           />
         </div>
       </div>
